@@ -1,0 +1,19 @@
+.back-to-top {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background-color: var(--primary);
+  color: #fff;
+  border: none;
+  border-radius: 50%;
+  padding: 0.7rem;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  z-index: 100;
+  transition: transform 0.2s, opacity 0.2s;
+}
+
+.back-to-top:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}

@@ -1,0 +1,134 @@
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  height: calc(100vh - 80px);
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.hero-section .intro {
+  flex: 1 1 50%;
+  color: var(--text-primary);
+}
+
+.hero-section .intro h1 {
+  font-size: 2.25rem;
+  margin: 0 0 0.5rem;
+  color: var(--text-primary);
+}
+
+.hero-section .intro h3 {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin: 0 0 1rem;
+}
+
+.hero-section .intro p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+  margin-bottom: 1.25rem;
+  max-width: 40rem;
+}
+
+.cta {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.btn-primary,
+.btn-outline {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: #ffffff;
+  border: none;
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  opacity: 0.95;
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--hover);
+  transform: translateY(-1px);
+}
+
+
+.hero-section.img {
+  flex: 0 0 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-section .img img {
+  width: 100%;
+  max-width: 360px;
+  height: auto;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 900px) {
+  .hero-section {
+    flex-direction: column-reverse;
+    padding: 2rem 1rem;
+  }
+
+  .hero-section .img {
+    margin-bottom: 1.25rem;
+  }
+
+  .hero-section .intro h1 {
+    font-size: 1.75rem;
+  }
+
+  .hero-section .intro h3 {
+    font-size: 1rem;
+  }
+}
+.btn-primary,
+.btn-outline {
+  padding: 0.6rem 1rem;
+  border-radius: var(--radius-md);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+  display: inline-flex;       /* make button a flex container */
+  align-items: center;        /* center text & icon vertically */
+  gap: 0.5rem;                /* spacing between icon and text */
+}
+
+.btn-primary .btn-icon {
+  display: flex;
+  align-items: center;
+}
+

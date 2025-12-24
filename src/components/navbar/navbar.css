@@ -1,0 +1,210 @@
+/* ===========================
+   Navbar container
+=========================== */
+.navbar {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Inner wrapper */
+.navbar-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 1rem;
+}
+
+/* Logo */
+.logo-text {
+  font-size: 1.125rem;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--text-primary);
+}
+
+/* ===========================
+   Links
+=========================== */
+.links {
+  display: flex;
+  align-items: center;
+}
+
+.nav-list {
+  display: flex;
+  gap: 0.75rem;
+  list-style: none;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-item {
+  margin: 0;
+}
+
+.nav-link {
+  color: var(--text-primary);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  font-weight: 500;
+  display: inline-block;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.nav-link:hover {
+  background-color: var(--hover);
+  color: var(--text-primary);
+  transform: translateY(-1px);
+}
+
+.nav-link.active {
+  background: linear-gradient(90deg, var(--primary), var(--accent));
+  color: #ffffff;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+/* ===========================
+   Theme toggle
+=========================== */
+.theme-toggle button {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text-primary);
+  padding: 0.45rem 0.65rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.theme-toggle button:hover {
+  background-color: var(--hover);
+  transform: translateY(-1px);
+}
+
+.theme-toggle button svg {
+  width: 20px;
+  height: 20px;
+  stroke: currentColor;
+}
+
+/* ===========================
+   Mobile menu
+=========================== */
+.mobile-toggle {
+  display: none;
+  background: transparent;
+  border: none;
+  padding: 0.25rem;
+  cursor: pointer;
+}
+
+.hamburger {
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  position: relative;
+  display: inline-block;
+  border-radius: 2px;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 2px;
+  background: var(--text-primary);
+  border-radius: 2px;
+}
+
+.hamburger::before {
+  top: -7px;
+}
+
+.hamburger::after {
+  top: 7px;
+}
+/* Logo image */
+.logo-img {
+  width: 50px; /* adjust size as needed */
+  height: auto;
+  border-radius: 6px; /* optional, for slight rounded corners */
+  display: block;
+}
+
+/* ===========================
+   Responsive
+=========================== */
+@media (max-width: 768px) {
+  .mobile-toggle {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .links {
+    flex: 1;
+  }
+
+  .nav-list {
+    position: absolute;
+    top: 100%;
+    right: 1rem;
+    background-color: var(--surface);
+    flex-direction: column;
+    width: 220px;
+    padding: 0.5rem;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(0.97);
+    transition:
+      opacity var(--transition-fast),
+      transform var(--transition-fast);
+  }
+
+  .nav-list.open {
+    opacity: 1;
+    pointer-events: auto;
+    transform: scale(1);
+  }
+
+  .nav-link {
+    width: 100%;
+    padding: 0.75rem 0.9rem;
+  }
+
+  .navbar-inner {
+    padding: 0.5rem;
+  }
+}
+
+/* ===========================
+   Focus accessibility
+=========================== */
+.nav-link:focus-visible,
+.theme-toggle button:focus-visible,
+.mobile-toggle:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+  border-radius: 6px;
+}

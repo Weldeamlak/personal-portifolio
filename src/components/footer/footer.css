@@ -1,0 +1,116 @@
+.footer {
+  background-color: var(--card);
+  color: var(--foreground);
+  border-top: 1px solid var(--border);
+  padding: 3rem 1.5rem 2rem;
+  transition: background var(--transition-normal), color var(--transition-normal);
+}
+
+/* Footer container - mobile first: single column */
+.footer-container {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Brand */
+.footer-brand .footer-logo {
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.footer-brand .footer-description {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Links */
+.footer-links h4,
+.footer-social h4 {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+}
+
+.footer-links ul,
+.footer-social ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.footer-links ul li,
+.footer-social ul li {
+  margin-bottom: 0.5rem;
+}
+
+.footer-links a,
+.footer-social a {
+  color: var(--text-muted);
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color var(--transition-fast);
+}
+
+.footer-links a:hover,
+.footer-social a:hover {
+  color: var(--primary);
+}
+
+/* Footer bottom */
+.footer-bottom {
+  border-top: 1px solid var(--border);
+  margin-top: 2rem;
+  padding-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.footer-bottom button {
+  background-color: var(--primary);
+  color: var(--card);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: 0.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background var(--transition-fast);
+}
+
+.footer-bottom button:hover {
+  background-color: var(--accent);
+}
+.footer-logo-img {
+  width: 50px; /* adjust as needed */
+  height: 50px;
+  object-fit: contain;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+
+/* Medium and larger screens: multiple columns */
+@media (min-width: 768px) {
+  .footer-container {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .footer-bottom {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+  }
+}

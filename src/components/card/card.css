@@ -1,0 +1,40 @@
+.card {
+  background-color: var(--card);
+  color: var(--foreground);
+  padding: 1.5rem;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border: 1px solid transparent; /* needed for glow border */
+}
+
+.card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15),
+              0 0 12px rgba(0, 123, 255, 0.4); /* subtle blue glow */
+  border: 1px solid rgba(0, 123, 255, 0.5); /* glow border */
+}
+
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+}
+
+.card-content {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.card-footer {
+  margin-top: auto;
+  font-weight: 500;
+}
+
+.card-image img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}

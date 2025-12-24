@@ -1,0 +1,119 @@
+.about-page {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* two equal columns */
+  gap: 2rem;
+  padding: 4rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+  background-color: var(--background);
+  color: var(--text-primary);
+  align-items: center;
+}
+
+/* Image column */
+.about-page .img {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-page .img img {
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--radius-lg);
+  object-fit: cover;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* Details content column */
+.details-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Heading */
+.details-content h1 {
+  font-size: 2.25rem;
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Paragraph */
+.details-content p {
+  line-height: 1.6;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* Paragraph spans (keywords) */
+.details-content p span {
+  color: var(--primary);
+  font-weight: 700;
+}
+
+/* Features boxes */
+.features {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.features > div {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  padding: 1rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  text-align: center;
+  flex: 1 1 120px;
+  font-weight: 500;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+
+  display: flex;           /* stack number above text */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Numbers in feature boxes */
+.features > div span {
+  color: var(--accent);    /* accent color for numbers */
+  font-weight: 700;
+  font-size: 1.5rem;
+  display: block;          /* put number above text */
+  margin-bottom: 0.25rem;
+}
+
+/* Responsive layout */
+@media (max-width: 900px) {
+  .about-page {
+    grid-template-columns: 1fr; /* stack columns on small screens */
+    padding: 2rem 1rem;
+    row-gap: 2rem;
+  }
+
+  .about-page .img {
+    width: 100%;
+  }
+
+  .details-content {
+    width: 100%;
+  }
+
+  .details-content h1 {
+    font-size: 1.75rem;
+  }
+
+  .details-content p {
+    font-size: 1rem;
+  }
+
+  .features > div {
+    flex: 1 1 100%;
+  }
+}
