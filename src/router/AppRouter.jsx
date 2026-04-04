@@ -9,6 +9,7 @@ import ContactPage from "../pages/contacts/ContactPage";
 import ProjectPage from "../pages/projects/ProjectPage";
 import ServicePage from "../pages/service/ServicePage";
 import SkillPage from "../pages/skills/SkillPage";
+import DashboardPage from "../pages/dashboard/DashboardPage";
 
 const AppRouter = () => {
   return (
@@ -20,6 +21,7 @@ const AppRouter = () => {
         <Route path={ROUTES.PROJECT} element={<ProjectPage />} />
         <Route path={ROUTES.SERVICE} element={<ServicePage />} />
         <Route path={ROUTES.SKILL} element={<SkillPage />} />
+        <Route path={ROUTES.DASHBOARD} element={<DashboardPage />} />
       </Route>
     </Routes>
   );

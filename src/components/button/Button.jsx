@@ -8,10 +8,11 @@ const Button = ({
   type = "button",
   disabled = false,
   loading = false,
+  className = "",
 }) => {
   return (
     <button
-      className={`btn btn-${variant} ${loading ? "btn-loading" : ""}`}
+      className={`btn btn-${variant} ${loading ? "btn-loading" : ""} ${className}`}
       onClick={onClick}
       type={type}
       disabled={disabled || loading}

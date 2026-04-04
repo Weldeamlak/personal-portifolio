@@ -1,162 +1,228 @@
-import { useState } from "react";
-import { Github, ExternalLink } from "lucide-react";
+import { useState, useMemo } from "react";
+import { Github, ExternalLink, Star, GitBranch, Loader2 } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-import MainLayout from "../../layouts/MainLayout";
+import { useGitHubRepos } from "../../hooks/useGitHubRepos";
 import Card from "../../components/card/Card";
 import Button from "../../components/button/Button";
+
+// Project Images
+import imgSkillhub from "../../assets/images/ecommerce-dashboard.png";
+import imgLifeboard from "../../assets/images/analytics-dashboard-charts.png";
+import imgPortfolio from "../../assets/images/task-management-app.png";
+import imgTodo from "../../assets/images/todo.png";
+
 import "./project.css";
 
-/* images */
-import taskImg from "../../assets/images/task-management-app.png";
-import socialApiImg from "../../assets/images/social-media-api-backend.jpg";
-import mobileBackendImg from "../../assets/images/mobile-app-backend-server.jpg";
-import ecommerceImg from "../../assets/images/ecommerce-dashboard.png";
-import analyticsImg from "../../assets/images/analytics-dashboard-charts.png";
-import aiGeneratorImg from "../../assets/images/ai-content-generator-interface.png";
-
-/* data */
-const projectList = [
+const PREDEFINED_PROJECTS = [
   {
-    title: "Task Management App",
-    description:
-      "Collaborative task management tool with real-time updates and team features.",
-    techstack: "React, Node.js, MongoDB, Express",
-    stars: 15,
-    views: 200,
-    image: taskImg,
+    id: "life-dashboard",
+    title: "Life Dashboard Full-Stack",
+    description: "A comprehensive life-tracking, productivity, and analytics dashboard. This is a decoupled MERN stack application featuring complex state management and a robust API structure.",
+    repoKeys: ["life-dashboard-client", "life-dashboard-server"],
+    image: imgLifeboard,
   },
   {
-    title: "Social Media API",
-    description:
-      "Backend API powering posts, likes, follows, and authentication.",
-    techstack: "Node.js, Express, MongoDB",
-    stars: 24,
-    views: 310,
-    image: socialApiImg,
+    id: "skillhub",
+    title: "SkillHub Platform",
+    description: "An advanced Learning Management System with user roles, course creations, interactive assignments, and media handling through Cloudinary.",
+    repoKeys: ["skillhub"],
+    image: imgSkillhub,
   },
   {
-    title: "Mobile App Backend",
-    description:
-      "Scalable backend services for mobile applications.",
-    techstack: "Node.js, JWT, MongoDB",
-    stars: 18,
-    views: 260,
-    image: mobileBackendImg,
+    id: "todo-mern",
+    title: "MERN To-Do Application",
+    description: "A full-stack task management utility emphasizing CRUD operations, JWT authentication, and responsive design patterns.",
+    image: imgTodo,
+    repoKeys: ["todo-mern-app"],
   },
   {
-    title: "E-commerce Dashboard",
-    description:
-      "Admin dashboard for managing products, orders, and users.",
-    techstack: "React, REST API",
-    stars: 40,
-    views: 520,
-    image: ecommerceImg,
-  },
-  {
-    title: "Analytics Dashboard",
-    description:
-      "Data visualization dashboard with charts and metrics.",
-    techstack: "React, Recharts",
-    stars: 30,
-    views: 400,
-    image: analyticsImg,
-  },
-  {
-    title: "AI Content Generator",
-    description:
-      "AI-powered interface for generating digital content.",
-    techstack: "React, OpenAI API",
-    stars: 35,
-    views: 480,
-    image: aiGeneratorImg,
-  },
+    id: "portfolio",
+    title: "Premium Digital Portfolio",
+    description: "The application you are currently viewing. Focuses on high-end glassmorphic UI, dynamic Framer Motion animations, and real-time GitHub integration.",
+    image: imgPortfolio,
+    repoKeys: ["personal-portifolio"],
+  }
 ];
 
 const ProjectPage = () => {
-  const [sortBy, setSortBy] = useState("recent");
+  const { repos, loading, error } = useGitHubRepos();
+  const [sortBy, setSortBy] = useState("stars");
   const [showAll, setShowAll] = useState(false);
 
-  /* sorting */
-  const sortedProjects = [...projectList].sort((a, b) =>
-    sortBy === "stars" ? b.stars - a.stars : 0
-  );
+  /* sorting & filtering */
+  const processedProjects = useMemo(() => {
+    if (!repos) return [];
+    
+    const builtProjects = PREDEFINED_PROJECTS.map(proj => {
+      // Find matching repos from the github fetch
+      const matchedRepos = proj.repoKeys.map(key => repos.find(r => r.name === key)).filter(Boolean);
+
+      // Aggregate stats (combine stars/forks of client & server)
+      const stars = matchedRepos.reduce((acc, r) => acc + r.stargazers_count, 0);
+      const forks = matchedRepos.reduce((acc, r) => acc + r.forks_count, 0);
+      const latestUpdate = matchedRepos.length ? Math.max(...matchedRepos.map(r => new Date(r.pushed_at).getTime())) : 0;
+      
+      const urls = matchedRepos.map(r => r.html_url);
+      const language = matchedRepos.length && matchedRepos[0].language ? matchedRepos[0].language : "TypeScript"; 
+      
+      return {
+        ...proj,
+        stars,
+        forks,
+        updatedAt: latestUpdate,
+        githubUrls: urls,
+        language,
+      };
+    });
+
+    return builtProjects.sort((a, b) => {
+      if (sortBy === "stars") return b.stars - a.stars;
+      if (sortBy === "recent") return b.updatedAt - a.updatedAt;
+      return 0;
+    });
+  }, [repos, sortBy]);
 
   /* visibility */
   const visibleProjects = showAll
-    ? sortedProjects
-    : sortedProjects.slice(0, 3);
+    ? processedProjects
+    : processedProjects.slice(0, 6);
+
+  if (loading) {
+    return (
+      <div className="loading-container">
+        <Loader2 className="animate-spin" size={48} />
+        <p>Fetching latest projects from GitHub...</p>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="error-container">
+        <p>Oops! Failed to load projects. Please check your connection.</p>
+      </div>
+    );
+  }
 
   return (
-    
-      <section  id = "project" className="project-page">
-        {/* Header */}
-        <div className="project-header">
-          <h1>Featured Projects</h1>
-
-          <div className="project-actions">
-            <Button
-              variant={sortBy === "recent" ? "primary" : "outline"}
-              onClick={() => setSortBy("recent")}
-            >
-              Recent
-            </Button>
-
-            <Button
-              variant={sortBy === "stars" ? "primary" : "outline"}
-              onClick={() => setSortBy("stars")}
-            >
-              Most Starred
-            </Button>
-          </div>
+    <section id="project" className="project-page section-container">
+      {/* Header */}
+      <motion.div 
+        className="project-header"
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+      >
+        <div className="header-title-group">
+          <h2 className="premium-title">Featured <span className="highlight-text">Engineering Work</span></h2>
+          <p className="project-subtitle">
+            A collection of my open-source projects and experiments, fetched directly from GitHub.
+          </p>
         </div>
 
-        {/* Projects */}
-        <div className="projects-grid">
+        <div className="project-actions">
+          <Button
+            variant={sortBy === "stars" ? "primary" : "outline"}
+            onClick={() => setSortBy("stars")}
+            className="btn-premium-toggle"
+          >
+            Most Starred
+          </Button>
+
+          <Button
+            variant={sortBy === "recent" ? "primary" : "outline"}
+            onClick={() => setSortBy("recent")}
+            className="btn-premium-toggle"
+          >
+            Recently Updated
+          </Button>
+        </div>
+      </motion.div>
+
+      {/* Projects Grid */}
+      <div className="projects-grid">
+        <AnimatePresence mode="popLayout">
           {visibleProjects.map((project, index) => (
-            <Card
-              key={index}
-              title={project.title}
-              image={project.image}
-              footer={
-                <div className="project-footer">
-                  <div className="project-stats">
-                    <span>⭐ {project.stars}</span>
-                    <span>👁 {project.views}</span>
-                  </div>
-
-                  <div className="project-links">
-                    <Button variant="outline">
-                      <Github size={16} />
-                      GitHub
-                    </Button>
-
-                    <Button variant="primary">
-                      <ExternalLink size={16} />
-                      Live Demo
-                    </Button>
-                  </div>
-                </div>
-              }
+            <motion.div
+              key={project.id}
+              layout
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.9 }}
+              transition={{ duration: 0.3, delay: index * 0.05 }}
             >
-              <p className="project-desc">{project.description}</p>
-              <p className="project-tech">
-                <strong>Tech:</strong> {project.techstack}
-              </p>
-            </Card>
-          ))}
-        </div>
+              <Card
+                className="glass-card project-card"
+                title={project.title}
+                image={project.image}
+                footer={
+                  <div className="project-footer">
+                    <div className="project-stats">
+                      <span title="Aggregate Stars">
+                        <Star size={14} className="icon-star" /> {project.stars}
+                      </span>
+                      <span title="Aggregate Forks">
+                        <GitBranch size={14} className="icon-branch" /> {project.forks}
+                      </span>
+                    </div>
 
-        {/* Show more / less */}
-        <div className="project-toggle">
+                    <div className="project-links">
+                      {project.githubUrls.map((url, i) => (
+                        <a 
+                          key={i}
+                          href={url} 
+                          target="_blank" 
+                          rel="noopener noreferrer"
+                          className="btn-icon-link"
+                          title={project.repoKeys.length > 1 ? (i === 0 ? "Client Source" : "Server Source") : "View Source"}
+                        >
+                          <Github size={18} />
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                }
+              >
+                <p className="repo-desc">
+                  {project.description}
+                </p>
+                <div className="repo-meta">
+                  {project.language && (
+                    <span className="repo-lang">
+                      <span className="lang-dot" style={{ backgroundColor: '#6366f1' }}></span>
+                      {project.language}
+                    </span>
+                  )}
+                  {project.updatedAt > 0 && (
+                    <span className="repo-date">
+                      Updated {new Date(project.updatedAt).toLocaleDateString()}
+                    </span>
+                  )}
+                </div>
+              </Card>
+            </motion.div>
+          ))}
+        </AnimatePresence>
+      </div>
+
+      {/* Show more / less */}
+      {processedProjects.length > 6 && (
+        <motion.div 
+          className="project-toggle"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+        >
           <Button
             variant="outline"
             onClick={() => setShowAll((prev) => !prev)}
+            className="btn-outline-premium"
           >
-            {showAll ? "Show Fewer Projects" : "View More Projects"}
+            {showAll ? "Show Fewer Projects" : `View All Projects (${processedProjects.length})`}
           </Button>
-        </div>
-      </section>
-    
+        </motion.div>
+      )}
+    </section>
   );
 };
 

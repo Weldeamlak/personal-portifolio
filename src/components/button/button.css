@@ -3,42 +3,40 @@
   border-radius: var(--radius-md);
   font-weight: 600;
   cursor: pointer;
-  transition: all var(--transition-fast);
-  border: none;
+  transition: all var(--ease-normal);
+  border: 1px solid transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  background: transparent;
+  color: var(--text-main);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
 }
 
 .btn-primary {
-  background-color: var(--primary);
-  color: var(--card);
+  background: var(--brand-primary);
+  color: white;
+  border-color: var(--brand-primary);
 }
 
 .btn-primary:hover:not(:disabled) {
-  background-color: var(--accent);
+  background: var(--brand-secondary);
+  border-color: var(--brand-secondary);
   transform: translateY(-1px);
 }
 
 .btn-outline {
   background: transparent;
-  color: var(--primary);
-  border: 2px solid var(--primary);
+  color: var(--text-main);
+  border: 1px solid var(--ui-border);
 }
 
 .btn-outline:hover:not(:disabled) {
-  background-color: var(--primary);
-  color: var(--card);
-}
-
-.btn-secondary {
-  background-color: var(--secondary);
-  color: var(--card);
-}
-
-.btn-secondary:hover:not(:disabled) {
-  background-color: var(--accent);
+  background: var(--ui-hover);
+  color: var(--brand-primary);
+  border-color: var(--brand-primary);
 }
 
 .btn:disabled {
@@ -48,8 +46,8 @@
 
 /* Loader inside button */
 .loader {
-  border: 2px solid var(--card);
-  border-top: 2px solid var(--accent);
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-top: 2px solid white;
   border-radius: 50%;
   width: 16px;
   height: 16px;

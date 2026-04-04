@@ -1,53 +1,70 @@
 /* ===========================
-   Light Theme (default)
+   Modern Premium Theme Variables
 =========================== */
 :root {
-  /* Backgrounds */
-  --background: #f5f5f5;
-  --surface: #ffffff;
+  /* Dynamic Backgrounds */
+  --bg-main: #fcfcfd;
+  --bg-surface: rgba(255, 255, 255, 0.8);
+  --bg-card: rgba(255, 255, 255, 0.7);
+  
+  /* Glassmorphism */
+  --glass-bg: rgba(255, 255, 255, 0.5);
+  --glass-border: rgba(0, 0, 0, 0.06);
+  --glass-blur: blur(16px);
 
-  /* Text */
-  --text-primary: #121212;
-  --text-secondary: #444444;
-  --text-muted: #6b7280;
+  /* Typography */
+  --text-main: #1a1a1a;
+  --text-sub: #4b5563;
+  --text-dim: #9ca3af;
+  --text-inverse: #ffffff;
+
+  /* Brand Colors (Premium Palette) */
+  --brand-primary: #6366f1; /* Indigo */
+  --brand-secondary: #06b6d4; /* Cyan */
+  --brand-accent: #f59e0b; /* Amber */
+  --brand-danger: #ef4444;
 
   /* Borders & UI */
-  --border: #e5e7eb;
-  --hover: rgba(0, 0, 0, 0.06);
-
-  /* Brand */
-  --primary: #007bff;
-  --secondary: #00c896;
-  --accent: #ffb703;
-  --danger: #ef4444;
+  --ui-border: rgba(0, 0, 0, 0.08);
+  --ui-hover: rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
 
   /* Radius */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-full: 9999px;
 
   /* Transitions */
-  --transition-fast: 0.2s ease;
-  --transition-normal: 0.3s ease;
-  --transition-slow: 0.5s ease;
+  --ease-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 /* ===========================
-   Dark Theme
+   Dark Mode Premium
 =========================== */
 :root.dark {
-  --background: #121212;
-  --surface: #1e1e1e;
+  --bg-main: #0a0a0c;
+  --bg-surface: rgba(18, 18, 20, 0.8);
+  --bg-card: rgba(24, 24, 27, 0.7);
 
-  --text-primary: #f5f5f5;
-  --text-secondary: #d1d5db;
-  --text-muted: #9ca3af;
-
-  --border: #333333;
-  --hover: rgba(255, 255, 255, 0.08);
-
-  --primary: #3399ff;
-  --secondary: #00c896;
-  --accent: #ffb703;
-  --danger: #ff6b6b;
+  --glass-bg: rgba(20, 20, 25, 0.4);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  
+  --text-main: #f4f4f5;
+  --text-sub: #a1a1aa;
+  --text-dim: #71717a;
+  
+  --brand-primary: #818cf8;
+  --brand-secondary: #22d3ee;
+  
+  --ui-border: rgba(255, 255, 255, 0.08);
+  --ui-hover: rgba(255, 255, 255, 0.04);
+  
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.6);
 }

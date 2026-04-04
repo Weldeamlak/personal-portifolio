@@ -1,9 +1,9 @@
 import React, { useState, useContext, useEffect } from "react";
 import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import { ROUTES } from "../../constants/routes";
-import { Sun, Moon } from "lucide-react";
+import { Sun, Moon, LayoutDashboard, Menu, X } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
-/* Ensure theme variables and global utilities are loaded first */
 import "../../styles/variable.css";
 import "../../styles/global.css";
 import "./navbar.css";
@@ -22,121 +22,135 @@ const Navbar = () => {
   const navItems = [
     { label: "Home", route: ROUTES.HOME, sectionId: "home" },
     { label: "About", route: ROUTES.ABOUT, sectionId: "about" },
-    { label: "Service", route: ROUTES.SERVICE, sectionId: "service" },
-    { label: "Project", route: ROUTES.PROJECT, sectionId: "project" },
-    { label: "Skill", route: ROUTES.SKILL, sectionId: "skill" },
+    { label: "Services", route: ROUTES.SERVICE, sectionId: "service" },
+    { label: "Projects", route: ROUTES.PROJECT, sectionId: "project" },
+    { label: "Skills", route: ROUTES.SKILL, sectionId: "skill" },
     { label: "Contact", route: ROUTES.CONTACT, sectionId: "contact" },
   ];
 
   const goToSection = (sectionId, route) => {
-    // If not on home, navigate first then scroll after a short delay
+    setIsOpen(false);
     if (location.pathname !== ROUTES.HOME) {
       navigate(ROUTES.HOME);
       setTimeout(() => {
-        document
-          .getElementById(sectionId)
-          ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        const el = document.getElementById(sectionId);
+        if (el) {
+          const offset = 80;
+          const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+          window.scrollTo({ top, behavior: "smooth" });
+        }
         setActiveSection(sectionId);
-      }, 120);
+      }, 150);
     } else {
-      document
-        .getElementById(sectionId)
-        ?.scrollIntoView({ behavior: "smooth", block: "start" });
+      const el = document.getElementById(sectionId);
+      if (el) {
+        const offset = 80;
+        const top = el.getBoundingClientRect().top + window.pageYOffset - offset;
+        window.scrollTo({ top, behavior: "smooth" });
+      }
       setActiveSection(sectionId);
     }
-    setIsOpen(false);
   };
 
-  // Update activeSection based on scroll when on home
   useEffect(() => {
     if (location.pathname !== ROUTES.HOME) {
       setActiveSection(null);
       return;
     }
 
-    const observedIds = navItems.map((n) => n.sectionId).filter(Boolean);
-    const elements = observedIds
-      .map((id) => document.getElementById(id))
-      .filter(Boolean);
-
     const handleScroll = () => {
-      const scrollPos = window.scrollY || window.pageYOffset;
-      const offset = 200; // Offset for triggering the active state
-      let foundId = null;
-
-      for (let i = 0; i < elements.length; i++) {
-        const el = elements[i];
-        const rect = el.getBoundingClientRect();
-        const elTop = rect.top + scrollPos;
-        const elBottom = elTop + el.offsetHeight;
-
-        if (scrollPos >= elTop - offset && scrollPos < elBottom - offset) {
-          foundId = observedIds[i];
-          break;
+      const scrollPos = window.scrollY + 100;
+      const sections = navItems.map(item => document.getElementById(item.sectionId)).filter(Boolean);
+      
+      let currentSection = "home";
+      sections.forEach(section => {
+        if (scrollPos >= section.offsetTop) {
+          currentSection = section.id;
         }
-      }
-
-      setActiveSection(foundId);
+      });
+      setActiveSection(currentSection);
     };
 
     window.addEventListener("scroll", handleScroll);
-    handleScroll();
-    return () => {
-      window.removeEventListener("scroll", handleScroll);
-    };
-  }, [location.pathname, navItems]);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [location.pathname]);
 
   return (
-    <nav className="navbar" role="navigation" aria-label="Main navigation">
-      <div className="navbar-inner">
+    <nav className="navbar glass" role="navigation">
+      <div className="navbar-inner section-container" style={{ padding: '0 20px' }}>
         <div className="logo">
-          <NavLink
-            to={ROUTES.HOME}
-            onClick={() => goToSection("home", ROUTES.HOME)}
-          >
+          <NavLink to={ROUTES.HOME} onClick={() => goToSection("home", ROUTES.HOME)}>
             <img src={logoImg} alt="WM Logo" className="logo-img" />
           </NavLink>
         </div>
 
-        <button
-          className="mobile-toggle"
-          aria-label="Toggle menu"
-          aria-expanded={isOpen}
-          onClick={() => setIsOpen((s) => !s)}
-        >
-          <span className="hamburger" />
-        </button>
-
-        <div className="links">
-          <ul className={`nav-list ${isOpen ? "open" : ""}`}>
+        {/* Desktop Links */}
+        <div className="desktop-nav">
+          <ul className="nav-list">
             {navItems.map((link) => (
-              <li className="nav-item" key={link.label}>
-                <a
-                  href={link.sectionId ? `#${link.sectionId}` : link.route}
-                  className={`nav-link ${
-                    activeSection === link.sectionId ? "active" : ""
-                  }`}
-                  aria-current={
-                    activeSection === link.sectionId ? "true" : undefined
-                  }
-                  onClick={(e) => {
-                    e.preventDefault();
-                    goToSection(link.sectionId || link.route, link.route);
-                  }}
+              <li key={link.label}>
+                <button
+                  className={`nav-link ${activeSection === link.sectionId ? "active" : ""}`}
+                  onClick={() => goToSection(link.sectionId, link.route)}
                 >
                   {link.label}
-                </a>
+                  {activeSection === link.sectionId && (
+                    <motion.div layoutId="activeNav" className="nav-underline" />
+                  )}
+                </button>
               </li>
             ))}
           </ul>
+
+          <div className="nav-actions">
+            <NavLink to={ROUTES.DASHBOARD} className="btn-dashboard-nav" title="Dashboard">
+               <LayoutDashboard size={20} />
+               <span>Dash</span>
+            </NavLink>
+            <button className="theme-toggle-btn" onClick={toggleTheme}>
+              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          </div>
         </div>
 
-        <div className="theme-toggle">
-          <button aria-label="Toggle theme" onClick={toggleTheme}>
-            {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+        {/* Mobile menu button */}
+        <div className="mobile-actions">
+           <button className="theme-toggle-btn" onClick={toggleTheme}>
+              {theme === "dark" ? <Sun size={20} /> : <Moon size={20} />}
+            </button>
+          <button className="mobile-toggle" onClick={() => setIsOpen(!isOpen)}>
+            {isOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
         </div>
       </div>
+
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {isOpen && (
+          <motion.div 
+            className="mobile-drawer glass"
+            initial={{ opacity: 0, x: '100%' }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: '100%' }}
+          >
+            <ul className="mobile-nav-list">
+              {navItems.map((link) => (
+                <li key={link.label}>
+                  <button onClick={() => goToSection(link.sectionId, link.route)}>
+                    {link.label}
+                  </button>
+                </li>
+              ))}
+              <hr />
+              <li>
+                <NavLink to={ROUTES.DASHBOARD} onClick={() => setIsOpen(false)}>
+                  <LayoutDashboard size={20} /> Dashboard
+                </NavLink>
+              </li>
+            </ul>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </nav>
   );
 };

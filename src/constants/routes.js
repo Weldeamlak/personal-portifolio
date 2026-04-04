@@ -5,6 +5,5 @@ export const ROUTES = Object.freeze({
   PROJECT: "/project",
   SERVICE: "/service",
   SKILL: "/skill",
+  DASHBOARD: "/dashboard",
 });   
-   
-

@@ -1,0 +1,197 @@
+/* ===========================
+   Contact Page Layout
+=========================== */
+.contact-page {
+    padding-top: 100px;
+    padding-bottom: 100px;
+}
+
+.contact-header {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto 60px auto;
+}
+
+.contact-subtitle {
+    font-size: 1.15rem;
+    color: var(--text-sub);
+    line-height: 1.6;
+}
+
+/* ===========================
+   Contact Grid
+=========================== */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 40px;
+    align-items: flex-start;
+}
+
+@media (max-width: 968px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+    .contact-info {
+        order: 2;
+    }
+    .contact-form-wrapper {
+        order: 1;
+    }
+}
+
+/* ===========================
+   Info Column
+=========================== */
+.info-card {
+    padding: 40px;
+    height: 100%;
+}
+
+.info-card h3 {
+    margin-bottom: 24px;
+    font-size: 1.6rem;
+}
+
+.info-card p {
+    color: var(--text-sub);
+    margin-bottom: 40px;
+}
+
+.info-details {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+    margin-bottom: 50px;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.icon-box {
+    width: 48px;
+    height: 48px;
+    background: var(--ui-hover);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--brand-primary);
+    border: 1px solid var(--ui-border);
+}
+
+.info-text span {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--brand-primary);
+    margin-bottom: 4px;
+    letter-spacing: 0.05em;
+}
+
+.info-text p, 
+.info-text a {
+    font-size: 1.1rem;
+    color: var(--text-main);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.info-text a:hover {
+    color: var(--brand-primary);
+}
+
+.social-links-row {
+    display: flex;
+    gap: 12px;
+}
+
+.social-btn {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    border-radius: 50%;
+    transition: all var(--ease-normal);
+}
+
+.social-btn:hover {
+    color: var(--brand-primary);
+    transform: translateY(-3px);
+    border-color: var(--brand-primary);
+}
+
+/* ===========================
+   Form Column
+=========================== */
+.form-card {
+    padding: 50px;
+}
+
+@media (max-width: 480px) {
+    .form-card {
+        padding: 30px;
+    }
+}
+
+.form-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.form-row {
+    display: flex;
+    gap: 20px;
+}
+
+@media (max-width: 600px) {
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+}
+
+.premium-form .form-group {
+    margin-bottom: 24px;
+    width: 100%;
+}
+
+.form-group label {
+    display: block;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 10px;
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    padding: 14px 20px;
+    background: var(--bg-main);
+    border: 1px solid var(--ui-border);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--text-main);
+    transition: all var(--ease-normal);
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--brand-primary);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+}
+
+.w-full {
+    width: 100%;
+}

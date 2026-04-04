@@ -1,9 +1,9 @@
 import React from "react";
 import "./card.css";
 
-const Card = ({ title, children, footer, image }) => {
+const Card = ({ title, children, footer, image, className = "" }) => {
   return (
-    <div className="card">
+    <div className={`card ${className}`}>
       {image && <div className="card-image"><img src={image} alt={title} /></div>}
       {title && <h3 className="card-title">{title}</h3>}
       <div className="card-content">{children}</div>
